@@ -1,0 +1,13 @@
+pandas>=2.2,<4
+numpy>=2.0,<3
+scipy>=1.13,<2
+openpyxl>=3.1.5,<4
+matplotlib>=3.10,<4
+seaborn>=0.13.2,<1
+scikit-learn>=1.5,<2
+optuna>=4,<6
+PyYAML>=6,<7
+pytest>=8,<10
+tqdm>=4.66,<5
+streamlit>=1.52,<2
+requests>=2.32,<3

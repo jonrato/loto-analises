@@ -1,0 +1,412 @@
+name: optimized
+study: lotofacil-FAST-e3057ffe06d759c9
+version: features-1-walk-1
+weights:
+  historical_frequency: 0.43662600869520374
+  recent_frequency: 0.12428463804684502
+  relative_delay: 0.0
+  repetition: 0.0
+  correlation: 0.0
+  distribution: 0.43908935325795123
+trial: 19
+objective: excess
+validation:
+  excess: 0.1442666666666666
+  mean: 9.13833333333333
+  best: 11.733333333333333
+  ge11: 0.9666666666666667
+  ge12: 0.6333333333333333
+  percentile: 55.401158194865715
+  relative: 0.016184960027908545
+  composite: 0.4809333333333332
+metadata:
+  study: lotofacil-FAST
+  version: features-1-walk-1
+  objective: excess
+  seed: 42
+  periods:
+    train:
+      first: 1
+      last: 2314
+      start: '2003-09-29'
+      end: '2021-08-21'
+    validation:
+      first: 2315
+      last: 3085
+      start: '2021-08-23'
+      end: '2024-04-22'
+    validation_used:
+      first: 3056
+      last: 3085
+      start: '2024-03-18'
+      end: '2024-04-22'
+  validation_start: 3055
+  validation_end: 3085
+  candidates: 10000
+  history: 7e5d85646d2a1722f60e5d7c8dcb310a637299c13023383938ce63cf2ee1c646
+  config: 801e0daebba63107a685576c76650d237a05616ab9ad5fb053606016c75ee71e
+config:
+  lottery:
+    total_numbers: 25
+    draw_size: 15
+  data:
+    path: data/raw/Lotofacil.xlsx
+  filters:
+    exclude_previous_draws: true
+    include_numbers: []
+    exclude_numbers: []
+    order: []
+    limits:
+      pares:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      impares:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      soma:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      repeticoes:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      moldura:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      miolo:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      linhas:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      colunas:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      maior_sequencia:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      isoladas:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      baixas:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      altas:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+      primos:
+        enabled: false
+        mode: fixed
+        min: null
+        max: null
+    adaptive:
+      window: null
+      lower: 0.05
+      upper: 0.95
+  combinations:
+    batch_size: 100000
+    cache:
+      directory: data/processed/combinations
+      mmap: true
+      rebuild: false
+    save_approved: false
+    audit:
+      individual: true
+    coverage:
+      enabled: true
+      min_history: 100
+      sample_size: 10000
+      seed: 42
+    benchmarks:
+      enabled: true
+  analysis:
+    frequency_windows:
+    - 10
+    - 30
+    - 50
+    - 100
+    - 200
+    - 500
+    correlation_orders:
+    - 2
+    - 3
+  weights:
+    historical_frequency: 0.15
+    recent_frequency: 0.25
+    relative_delay: 0.2
+    repetition: 0.2
+    correlation: 0.1
+    distribution: 0.1
+  backtesting:
+    train_ratio: 0.6
+    validation_ratio: 0.2
+    test_ratio: 0.2
+    mode: FAST
+    modes:
+      FAST:
+        draws: 30
+        candidates: 10000
+        trials: 20
+      STANDARD:
+        draws: 200
+        candidates: 100000
+        trials: 100
+      FULL:
+        draws: null
+        candidates: null
+        trials: 1
+    k: 100
+    min_training: 500
+    window: expanding
+    rolling_size: 500
+    refit_every: 1
+    start: null
+    end: null
+    strategies: []
+    baseline_seeds:
+    - 11
+    - 23
+    - 37
+    - 53
+    - 71
+    simulations: 200
+    bootstrap: 4999
+    block_length: 5
+    cache:
+      directory: data/processed/backtest_cache
+      max_mib: 6144
+    optimization:
+      objective: excess
+      study: lotofacil
+      pruning: true
+      optional: []
+    ablation_filter:
+      pares:
+        enabled: true
+        mode: adaptive
+        lower: 0.05
+        upper: 0.95
+    robustness_draws: 10
+    prospective_after: 3857
+    random_seed: 42
+  randomness:
+    significance_level: 0.05
+    monte_carlo_simulations: 1000
+    permutation_simulations: 10000
+    max_autocorrelation_lag: 20
+    persistence_windows:
+    - 10
+    - 30
+    - 50
+    - 100
+    - 200
+    - 500
+    random_seed: 42
+  delays:
+    permutation_simulations: 4999
+    random_seed: 42
+    significance_level: 0.05
+    min_observations: 50
+  associations:
+    random_seed: 42
+    significance_level: 0.05
+    repetition_max_lag: 20
+    temporal_lags:
+    - 1
+    - 2
+    - 3
+    - 5
+    temporal_permutations: 49999
+    repetition_permutations: 4999
+    uniform_simulations: 999
+    margin_simulations: 199
+    burn_in: 40
+    thinning: 10
+  structural:
+    batch_size: 16384
+    significance_level: 0.05
+    min_expected: 5
+    groups:
+      ranges: true
+      arithmetic: true
+      digits: true
+      spatial: true
+  scoring:
+    strategy: original_weights
+    seed: 42
+    batch_size: 32768
+    normalization:
+      method: logistic
+      sample_size: 16384
+      clip_quantile: 0.0
+    regularization:
+      marginal: 100
+      conditional: 50
+      repetition: 200
+      association: 200
+      structural: 200
+    window_weights:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    ema_span: 30
+    repetition_lags:
+    - 1
+    - 2
+    - 3
+    - 5
+    enabled:
+      historical_frequency: true
+      recent_frequency: true
+      relative_delay: true
+      repetition: true
+      correlation: true
+      distribution: true
+    internal_weights:
+      historical_frequency:
+        regularized: 1
+      recent_frequency:
+        weighted_recent: 1
+      relative_delay:
+        relative: 1
+      repetition:
+        repeat_ratio_1: 1
+      correlation:
+        pair_lift: 1
+        trio_lift: 1
+        temporal: 1
+      distribution:
+        parity: 1
+        sum: 1
+        rows: 1
+        columns: 1
+        border: 1
+        sequences: 1
+        adjacency: 1
+        gaps: 1
+        ranges: 1
+        arithmetic: 1
+        digits: 1
+        spatial: 1
+    directions: {}
+    strategies:
+      random_baseline:
+        kind: random
+        filtered: false
+      filtered_random:
+        kind: random
+        filtered: true
+      equal_weights:
+        weights:
+        - 0.16666666666666666
+        - 0.16666666666666666
+        - 0.16666666666666666
+        - 0.16666666666666666
+        - 0.16666666666666666
+        - 0.16666666666666666
+      original_weights:
+        weights: original
+      historical_only:
+        weights:
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      recent_only:
+        weights:
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+      delay_only:
+        weights:
+        - 0
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+      repetition_only:
+        weights:
+        - 0
+        - 0
+        - 0
+        - 1
+        - 0
+        - 0
+      correlation_only:
+        weights:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+        - 0
+      distribution_only:
+        weights:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+      conservative:
+        weights:
+        - 0.5
+        - 0.1
+        - 0.1
+        - 0.1
+        - 0.1
+        - 0.1
+      regularized_marginal:
+        kind: log_odds
+    ranking:
+      top_k: 100
+      ascending: false
+      ties: deterministic
+    diversification:
+      enabled: false
+      count: 10
+      pool: 1000
+      max_shared: 15
+      min_hamming: 0
+      penalty: 0.0
+      min_diversity: 0.0
+    cache:
+      enabled: true
+      directory: data/processed/scoring_cache
+    save_scores: false
+    benchmarks:
+      batch_sizes:
+      - 4096
+      - 32768
